@@ -19,7 +19,7 @@ const LI=()=>(<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor
 const LINKEDIN={Linda:"https://www.linkedin.com/in/linda-turner-notary",Bethany:"https://www.linkedin.com/in/bethany-dutton-notary",Company:"https://www.linkedin.com/company/two-generations-notary"};
 const Msg=()=>(<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>);
 
-const NAV=[["home","/","Home"],["about","/#about","About"],["services","/#services","Services"],["fees","/fees/","Get a Quote"],["policies","/policies/","Policies"],["faq","/faq/","FAQ"],["title","/title-companies/","Title Companies"],["contact","/contact/","Contact"]];
+const NAV=[["home","/","Home"],["about","/#about","About"],["services","/#services","Services"],["fees","/fees/","Contact for Quote"],["policies","/policies/","Policies"],["faq","/faq/","FAQ"],["title","/title-companies/","Title Companies"],["contact","/contact/","Contact"]];
 const Nav=({page,c})=>(
   <nav aria-label="Main" className={"border-t flex flex-wrap justify-center gap-x-5 gap-y-2 sm:gap-x-8 h-cin text-[11px] sm:text-xs "+c} style={{borderColor:"var(--line)"}}>
     {NAV.map(([k,h,l])=>{const on=k===page; return <a key={k} href={h} aria-current={on?"page":undefined} className={"hover:opacity-70 pb-0.5 border-b "+(on?"font-bold":"")} style={on?{color:"var(--gold)",borderColor:"var(--gold)"}:{borderColor:"transparent"}}>{l}</a>;})}
@@ -247,7 +247,7 @@ function Chat({open,setOpen}){
     "Do you travel to me?":"Yes! We come to your home, office, hospital or anywhere convenient.",
     "What should I bring?":"A valid government photo ID and your unsigned documents. We’ll do the rest.",
     "Loan signings?":"We’re certified signing agents for mortgage signings and refinances.",
-    "What are your fees?":"Every appointment is different, so we give you a free quote upfront. Call, text or send us the details and we’ll tell you your total before we come.",
+    "What are your fees?":"Every appointment is different, so please contact us for a quote. Call, text or send us the details and we’ll tell you your total before we come.",
     "What are your hours?":"Regular hours are 9 am to 5 pm, Monday through Friday. We’re also available 24/7, including last-minute appointments, for an added fee.",
   };
   const ask=q=>setLog(l=>[...l,{t:q},{b:1,t:qa[q]}]);
@@ -284,7 +284,7 @@ function Footer(){
   return(
   <footer className="border-t dk leather" style={{borderColor:"var(--line)"}}>
     <nav aria-label="Footer" className="max-w-6xl mx-auto px-4 pt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 h-cin text-[11px] sm:text-xs">
-      {[["/","Home"],["/fees/","Get a Quote"],["/policies/","Policies"],["/faq/","FAQ"],["/title-companies/","Title Companies"],["/contact/","Contact"]].map(([h,l])=><a key={h} href={h} className="hover:opacity-70">{l}</a>)}
+      {[["/","Home"],["/fees/","Contact for Quote"],["/policies/","Policies"],["/faq/","FAQ"],["/title-companies/","Title Companies"],["/contact/","Contact"]].map(([h,l])=><a key={h} href={h} className="hover:opacity-70">{l}</a>)}
       <a href="mailto:info@twogenerationsnotary.com" className="hover:opacity-70 normal-case tracking-normal" style={{color:"var(--gold)"}}>info@twogenerationsnotary.com</a>
     </nav>
     <div className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-10 flex flex-col md:flex-row justify-between gap-6 items-center text-center md:text-left">
@@ -391,7 +391,7 @@ function Title(){
 function Fees(){
   return(
   <section className="max-w-3xl mx-auto px-4 py-12 md:py-16">
-    <Head h1 k="Simple and upfront" t="Get a Free Quote"/>
+    <Head h1 k="Every job is different" t="Contact Us for a Quote"/>
     <p className="text-center mt-6 max-w-2xl mx-auto text-lg leading-relaxed">Every appointment is different, so we quote each one personally. Tell us what you need and we’ll give you your total upfront, before we ever head your way. No surprises.</p>
     <div className="card mt-10 p-6 md:p-8">
       <h2 className="h-cin text-sm font-semibold text-center">To get your quote, tell us</h2>

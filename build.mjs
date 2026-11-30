@@ -35,7 +35,7 @@ const ld={"@context":"https://schema.org","@type":"Notary",name:"Two Generations
 const N="Two Generations Notary Solutions, LLC";
 const pages=[
  {page:"home",dir:"",title:"Mobile Notary & Loan Signing Agents in Decatur, AL | "+N,desc:"Mother-daughter mobile notaries and certified loan signing agents serving Decatur and North Alabama. We come to you, 24/7 by appointment."},
- {page:"fees",dir:"fees",title:"Get a Free Quote | Mobile Notary in Decatur, AL | "+N,desc:"Every appointment is different. Tell us your document, signers, location and time, and we’ll give you a free, upfront quote before we come. Available 24/7."},
+ {page:"fees",dir:"fees",title:"Contact Us for a Quote | Mobile Notary in Decatur, AL | "+N,desc:"Every appointment is different. Tell us your document, signers, location and time, contact us for a quote. We’ll give you your total before we come. Available 24/7."},
  {page:"policies",dir:"policies",title:"Client Policies | "+N,desc:"Booking, payment, deposits, cancellations, ID requirements, privacy and safety policies for every Two Generations Notary appointment."},
  {page:"faq",dir:"faq",title:"FAQ | Mobile Notary Questions in Decatur, AL | "+N,desc:"Answers about mobile notary costs, where we meet you, what documents we notarize, what to have ready, hospital visits and loan signings in Decatur and North Alabama."},
  {page:"title",dir:"title-companies",title:"Loan Signing Coverage for Title Companies in North Alabama | "+N,desc:"Two NNA-certified, insured and background-screened signing agents covering Morgan, Limestone, Madison and Lawrence counties. Request signing coverage."},
