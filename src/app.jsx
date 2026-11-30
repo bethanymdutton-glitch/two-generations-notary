@@ -19,7 +19,7 @@ const LI=()=>(<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor
 const LINKEDIN={Linda:"https://www.linkedin.com/in/linda-turner-notary",Bethany:"https://www.linkedin.com/in/bethany-dutton-notary",Company:"https://www.linkedin.com/company/two-generations-notary"};
 const Msg=()=>(<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>);
 
-const NAV=[["home","/","Home"],["about","/#about","About"],["services","/#services","Services"],["fees","/fees/","Fees"],["policies","/policies/","Policies"],["title","/title-companies/","Title Companies"],["contact","/contact/","Contact"]];
+const NAV=[["home","/","Home"],["about","/#about","About"],["services","/#services","Services"],["fees","/fees/","Fees"],["policies","/policies/","Policies"],["faq","/faq/","FAQ"],["title","/title-companies/","Title Companies"],["contact","/contact/","Contact"]];
 const Nav=({page,c})=>(
   <nav aria-label="Main" className={"border-t flex flex-wrap justify-center gap-x-5 gap-y-2 sm:gap-x-8 h-cin text-[11px] sm:text-xs "+c} style={{borderColor:"var(--line)"}}>
     {NAV.map(([k,h,l])=>{const on=k===page; return <a key={k} href={h} aria-current={on?"page":undefined} className={"hover:opacity-70 pb-0.5 border-b "+(on?"font-bold":"")} style={on?{color:"var(--gold)",borderColor:"var(--gold)"}:{borderColor:"transparent"}}>{l}</a>;})}
@@ -284,7 +284,7 @@ function Footer(){
   return(
   <footer className="border-t dk leather" style={{borderColor:"var(--line)"}}>
     <nav aria-label="Footer" className="max-w-6xl mx-auto px-4 pt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 h-cin text-[11px] sm:text-xs">
-      {[["/","Home"],["/fees/","Fees"],["/policies/","Policies"],["/title-companies/","Title Companies"],["/contact/","Contact"]].map(([h,l])=><a key={h} href={h} className="hover:opacity-70">{l}</a>)}
+      {[["/","Home"],["/fees/","Fees"],["/policies/","Policies"],["/faq/","FAQ"],["/title-companies/","Title Companies"],["/contact/","Contact"]].map(([h,l])=><a key={h} href={h} className="hover:opacity-70">{l}</a>)}
       <a href="mailto:info@twogenerationsnotary.com" className="hover:opacity-70 normal-case tracking-normal" style={{color:"var(--gold)"}}>info@twogenerationsnotary.com</a>
     </nav>
     <div className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-10 flex flex-col md:flex-row justify-between gap-6 items-center text-center md:text-left">
@@ -411,10 +411,10 @@ function Fees(){
 
 const POLICIES=[
  ["Booking & appointments",["Book by phone, text, email or the form on our website. We confirm every appointment in writing with the date, time, address and quoted total.","Tell us when you book: the type of document, how many signers, how many signatures need notarizing, and whether witnesses are needed.","Regular hours are 9 am to 5 pm, Monday through Friday. We are also available 24/7, including evenings, weekends, holidays and last-minute appointments, for an added fee listed on our Fees page.","Same-day appointments depend on availability and carry a rush fee.","For loan signings, the title company or signing service must send documents at least 2 hours before the appointment so we can print and review them."]],
- ["Fees & payment",["Payment is due at the time of service. We accept cash, check, card, Zelle, Venmo and Cash App.","Notary fees are $10 per notarial act, the most Alabama law allows. Travel and service fees are separate and always shown on their own line.","We quote the full total before the appointment, and the price does not change unless the job changes (more signers, more stamps, longer wait).","Title companies and signing services are invoiced and pay on the terms agreed when they book.","For after-hours, same-day or long-distance appointments, we may ask for the trip fee upfront by payment link. This deposit is applied to your final total and is non-refundable once we are on the way.","Returned checks carry a $25 fee."]],
+ ["Fees & payment",["Payment is due at the time of service. We accept cash, check, card, Zelle, Venmo and Cash App.","Notary fees are $10 per notarial act, the most Alabama law allows. Trip and service fees are separate from the notary fee.","We quote the full total before the appointment, and the price does not change unless the job changes (more signers, more stamps, longer wait).","Title companies and signing services are invoiced and pay on the terms agreed when they book.","For after-hours, same-day or long-distance appointments, we may ask for the trip fee upfront by payment link. This deposit is applied to your final total and is non-refundable once we are on the way.","Returned checks carry a $25 fee."]],
  ["Cancellations, rescheduling & waiting time",["You can cancel or reschedule for free any time before we leave for your appointment. Once we are on the way, the trip fee is due.","Rescheduling is free with at least 2 hours’ notice.","If no signer is there when we arrive, or the signing can’t go ahead because of missing ID or documents, the trip fee is due.","The first 15 minutes of waiting are free. After that, waiting time is $10 per 15 minutes.","If we are running late, we will call or text you before your appointment time."]],
  ["What signers must bring",["Every signer must be present in person with a current, government-issued photo ID.","Accepted ID includes a driver’s license, state ID card, passport or military ID. The name on the ID must match the name on the document.","Leave documents unsigned until we are there, since we must watch you sign. Fill in all blanks before the appointment.","If your document needs witnesses, tell us when you book. You can bring your own, or we can provide one for $30 each.","If a signer has no valid ID, call us before booking so we can talk through options."]],
- ["When we may decline a notarization",["We will not notarize if anything about the signing raises a legal or ethical concern. When that happens, fees already earned (such as travel) are still due.","The signer can’t be identified, or the ID is expired, damaged or doesn’t match.","The signer seems confused, unaware of what they are signing, or pressured by someone else.","The document is incomplete, has blank spaces, or appears altered.","The signer is not physically present.","We are asked to backdate, change a date, or notarize a signature we did not see."]],
+ ["When we may decline a notarization",["We will not notarize if anything about the signing raises a legal or ethical concern. When that happens, fees already earned (such as the trip fee) are still due.","The signer can’t be identified, or the ID is expired, damaged or doesn’t match.","The signer seems confused, unaware of what they are signing, or pressured by someone else.","The document is incomplete, has blank spaces, or appears altered.","The signer is not physically present.","We are asked to backdate, change a date, or notarize a signature we did not see."]],
  ["What we can’t do",["We are notaries, not attorneys, so we cannot give legal advice or tell you what to sign.","We can’t explain what a document means legally, choose which form you need, or fill out legal documents for you.","We can’t choose the type of notarial certificate for you. If your document has none, you must tell us which one you need.","We don’t notarize our own signatures, each other’s, or a family member’s, or any document we have a personal or financial interest in.","During loan signings we can point out where to sign and date, but loan terms and rates are questions for your lender."]],
  ["Hospital & care facility visits",["We gladly come to hospitals, nursing homes, assisted living and private homes for signers who can’t travel. These visits carry a $50 added fee.","Before we come, please check the facility’s visiting rules and let staff know we are coming.","The signer must be awake, able to communicate, and understand what they are signing. If they can’t, we will reschedule rather than notarize.","The signer must still have valid ID. If it has expired, call us first.","We serve as notaries only during these visits and do not give medical opinions."]],
  ["Privacy & document handling",["What you share with us stays confidential. We never sell or share your personal information.","We don’t keep copies of your documents after the appointment, except as a title company or signing service requires.","Loan documents we print are delivered as instructed, or shredded if left over.","Emails and files you send us are deleted once they are no longer needed for the job."]],
@@ -440,11 +440,47 @@ function Policies(){
   </section>);
 }
 
+const FAQ=[
+ ["How much does a mobile notary cost in Decatur, AL?",["A local visit within 25 miles of Decatur is $60. That covers our $50 trip fee and your first $10 notarization. Each additional notarization is $10.","Visits 26 to 40 miles away are $90, and loan signings start at $125. We always quote your full total before we come, so there are no surprises. See our Fees page for every price."]],
+ ["Why does a mobile notary cost more than $10?",["Alabama law caps the notary fee at $10 per notarial act, and that is exactly what we charge for each one.","The trip fee is separate. It covers our time, mileage and travel to you, so you don’t have to take off work, drive across town or wait in line."]],
+ ["Where can you meet me?",["Anywhere in North Alabama that is safe and convenient for you:","Your home","Your workplace","A hospital, nursing home or assisted living facility","A business, bank or real estate office","A public place, such as a library or coffee shop"]],
+ ["What areas do you serve?",["We are based in Decatur and serve Morgan, Limestone, Madison and Lawrence counties, including:","Decatur, Hartselle, Priceville, Falkville and Trinity","Athens and Madison","Huntsville","Moulton and Town Creek","Farther away? Call us. Travel beyond 40 miles is $2 per mile."]],
+ ["What documents can you notarize?",["Most documents that need a notary, including:","Powers of attorney","Affidavits and sworn statements","Vehicle title, bill of sale and DMV forms","Medical directives and other healthcare forms","Self-proving affidavits for wills","Real estate deeds and loan documents","Business, school and travel consent forms","Not sure about your document? Call or text us and we’ll let you know."]],
+ ["What should I have ready before you arrive?",["A few simple things keep your appointment quick:","A current government-issued photo ID for every signer","Your complete document, with all blanks filled in","Leave it unsigned. We must watch you sign","Every signer present in person","Any required witnesses, unless you’ve asked us to bring one ($30 each)"]],
+ ["What should I tell you when I book?",["The more we know ahead of time, the more accurate your quote:","The type of document","How many signers, and how many signatures need notarizing","Whether witnesses are needed","Whether you need anything printed","The address and your preferred time","Anything special, such as a signer in the hospital or with limited mobility"]],
+ ["Can you come today, at night or on the weekend?",["Yes. Our regular hours are 9 am to 5 pm, Monday through Friday, but we are available 24/7, including last-minute appointments.","After-hours, weekend and same-day visits add $50. Late-night visits from 10 pm to 7 am add $100."]],
+ ["Can you notarize for someone in the hospital or a nursing home?",["Yes, we do this often. Hospital and care facility visits add $50.","The signer must be awake, alert and able to understand what they are signing, and must have a valid photo ID. Please check the facility’s visiting rules before we come."]],
+ ["Do you handle loan signings?",["Yes. We are certified Notary Signing Agents through the National Notary Association, and we handle refinance, HELOC, purchase, seller and reverse mortgage signings.","Loan signings are a flat rate with printing and local travel included. Title companies can request coverage on our Title Companies page."]],
+ ["Can you tell me what my document means or which form I need?",["No. We are notaries, not attorneys, so we can’t give legal advice, choose a form for you or fill out legal documents.","For questions about your document, please talk with an attorney or the person who prepared it. For loan questions, call your lender or title company."]],
+ ["How do I pay?",["Payment is due at the appointment. We accept cash, check, card, Zelle, Venmo and Cash App.","For after-hours, same-day or long-distance appointments, we may ask for the trip fee upfront."]],
+];
+function Faq(){
+  return(
+  <section className="max-w-3xl mx-auto px-4 py-12 md:py-16">
+    <Head h1 k="Questions & answers" t="Frequently Asked Questions"/>
+    <p className="text-center mt-6 leading-relaxed" style={{color:"var(--muted)"}}>Everything you need to know about booking a mobile notary or loan signing with us in Decatur and North Alabama.</p>
+    <div className="mt-10 grid gap-3">
+      {FAQ.map(([q,[lead,...items]],i)=>(
+        <details key={q} className="card p-5 group" open={i===0}>
+          <summary className="text-sm font-semibold cursor-pointer flex justify-between items-center gap-4 list-none"><h2 className="text-base">{q}</h2><span className="text-lg transition group-open:rotate-45" style={{color:"var(--gold)"}}>+</span></summary>
+          <p className="mt-3 text-sm leading-relaxed">{lead}</p>
+          {lead.endsWith(":")?<ul className="mt-3 grid gap-2">{items.map(l=><li key={l} className="flex gap-2.5 text-sm leading-relaxed" style={{color:"var(--muted)"}}><span className="mt-0.5" style={{color:"var(--gold)"}}>✦</span><span>{l}</span></li>)}</ul>:items.map(l=><p key={l} className="mt-3 text-sm leading-relaxed">{l}</p>)}
+        </details>))}
+    </div>
+    <div className="mt-10 flex flex-wrap justify-center gap-3">
+      <a href="/contact/" className="btn btn-gold">Request Appointment</a>
+      <a href="/fees/" className="btn btn-line">See our fees</a>
+      <a href="/policies/" className="btn btn-line">Read our policies</a>
+    </div>
+  </section>);
+}
+export {FAQ};
+
 export function App({page}){
   const [chat,setChat]=useState(false);
   return(<>
     <Header page={page}/>
-    <main>{page==="contact"?<Contact/>:page==="title"?<Title/>:page==="fees"?<Fees/>:page==="policies"?<Policies/>:<Home/>}</main>
+    <main>{page==="contact"?<Contact/>:page==="title"?<Title/>:page==="fees"?<Fees/>:page==="policies"?<Policies/>:page==="faq"?<Faq/>:<Home/>}</main>
     <Footer/><StickyBar onChat={()=>setChat(o=>!o)}/><Chat open={chat} setOpen={setChat}/>
   </>);
 }

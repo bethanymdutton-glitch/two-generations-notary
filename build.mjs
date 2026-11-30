@@ -8,7 +8,7 @@ const SITE="https://twogenerationsnotary.com";
 const common={bundle:true,nodePaths:[NM],jsx:"transform",define:{"process.env.NODE_ENV":'"production"'},logLevel:"warning"};
 await esbuild.build({...common,entryPoints:["src/client.jsx"],outfile:"assets/app.js",minify:true,target:["es2019"],format:"iife"});
 await esbuild.build({...common,entryPoints:["src/server.jsx"],outfile:".build/server.cjs",platform:"node",format:"cjs"});
-const {render}=require(path.resolve(".build/server.cjs"));
+const {render,FAQ}=require(path.resolve(".build/server.cjs"));
 
 // CSS
 const src=fs.readFileSync("src/app.jsx","utf8");
@@ -37,6 +37,7 @@ const pages=[
  {page:"home",dir:"",title:"Mobile Notary & Loan Signing Agents in Decatur, AL | "+N,desc:"Mother-daughter mobile notaries and certified loan signing agents serving Decatur and North Alabama. We come to you, 24/7 by appointment."},
  {page:"fees",dir:"fees",title:"Fees | Mobile Notary Pricing in Decatur, AL | "+N,desc:"Clear, upfront mobile notary pricing: local visits $60 including your first notarization, loan signings from $125. Regular hours 9 am to 5 pm weekdays, available 24/7 for an added fee."},
  {page:"policies",dir:"policies",title:"Client Policies | "+N,desc:"Booking, payment, deposits, cancellations, ID requirements, privacy and safety policies for every Two Generations Notary appointment."},
+ {page:"faq",dir:"faq",title:"FAQ | Mobile Notary Questions in Decatur, AL | "+N,desc:"Answers about mobile notary costs, where we meet you, what documents we notarize, what to have ready, hospital visits and loan signings in Decatur and North Alabama."},
  {page:"title",dir:"title-companies",title:"Loan Signing Coverage for Title Companies in North Alabama | "+N,desc:"Two NNA-certified, insured and background-screened signing agents covering Morgan, Limestone, Madison and Lawrence counties. Request signing coverage."},
  {page:"contact",dir:"contact",title:"Book an Appointment | "+N,desc:"Request a mobile notary appointment or ask a question. Call or text Linda at (256) 566-1515 or Bethany at (256) 476-3847."},
 ];
@@ -63,7 +64,7 @@ for(const p of pages){
 <meta property="og:image:alt" content="Two Generations Notary Solutions, LLC. Two Generations. One Trusted Service.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${fav}">
-${p.page==="home"?`<script>(function(){var m={"#fees":"/fees/","#policies":"/policies/","#contact":"/contact/","#title":"/title-companies/"}[location.hash];if(m)location.replace(m)})()</script>\n`:""}<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${p.page==="home"?`<script>(function(){var m={"#fees":"/fees/","#policies":"/policies/","#contact":"/contact/","#title":"/title-companies/"}[location.hash];if(m)location.replace(m)})()</script>\n`:""}<script type="application/ld+json">${JSON.stringify(ld)}</script>${p.page==="faq"?`\n<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:FAQ.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a.join(" ")}}))}).replace(/</g,"\\u003c")}</script>`:""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
