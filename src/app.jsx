@@ -304,7 +304,7 @@ const tcards=[
  ["pen","Signing types",["Purchase","Refinance","HELOC","Reverse mortgage","Hospital and home signings"]],
  ["file","Document handling",["Printing of signing packages","Scanning and returning completed documents","Documents accepted by email"]],
 ];
-const VERIFY=[["Linda Turner","https://www.signingagent.com/profile/400295220"],["Bethany Dutton",null]];
+const VERIFY=[["Linda Turner","https://www.signingagent.com/profile/400295220"],["Bethany Dutton","https://www.signingagent.com/search?q=Bethany%20Dutton"]];
 function Title(){
   const [f,setF]=useState({company:"",name:"",phone:"",email:"",type:TITLE_TYPES[0],county:COUNTIES[0],when:"",msg:""});
   const [sent,setSent]=useState(false);
