@@ -247,7 +247,7 @@ function Chat({open,setOpen}){
     "Do you travel to me?":"Yes! We come to your home, office, hospital or anywhere convenient.",
     "What should I bring?":"A valid government photo ID and your unsigned documents. We’ll do the rest.",
     "Loan signings?":"We’re certified signing agents for mortgage signings and refinances.",
-    "What are your fees?":"A local mobile visit is $60 within 25 miles of Decatur, including your first notarization. Each additional notarization is $10. Loan signings start at $125. Our Fees page has the full list.",
+    "What are your fees?":"A local mobile visit is $60 within 25 miles of Decatur. Each additional notarization is $10. Loan signings start at $125. Our Fees page has the full list.",
     "What are your hours?":"Regular hours are 9 am to 5 pm, Monday through Friday. We’re also available 24/7, including last-minute appointments, for an added fee.",
   };
   const ask=q=>setLog(l=>[...l,{t:q},{b:1,t:qa[q]}]);
@@ -441,7 +441,7 @@ function Policies(){
 }
 
 const FAQ=[
- ["How much does a mobile notary cost?",["A local visit within 25 miles of Decatur is $60, including your first notarization. Each additional notarization is $10. Loan signings start at $125. See our Fees page for every price."]],
+ ["How much does a mobile notary cost?",["A local visit within 25 miles of Decatur is $60. Each additional notarization is $10. Loan signings start at $125. See our Fees page for every price."]],
  ["Why does it cost more than $10?",["Alabama law caps the notary fee at $10 per notarization. The rest is our trip fee for coming to you."]],
  ["What counts as one notarization?",["One notary stamp for one signer. It’s not per page or per signature. For example, two people signing the same document is $20."]],
  ["Where do you meet me?",["Your home, work, a hospital, a nursing home or a public place such as a library. We serve Decatur, Hartselle, Athens, Madison, Huntsville, Moulton and nearby towns."]],

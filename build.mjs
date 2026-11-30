@@ -35,7 +35,7 @@ const ld={"@context":"https://schema.org","@type":"Notary",name:"Two Generations
 const N="Two Generations Notary Solutions, LLC";
 const pages=[
  {page:"home",dir:"",title:"Mobile Notary & Loan Signing Agents in Decatur, AL | "+N,desc:"Mother-daughter mobile notaries and certified loan signing agents serving Decatur and North Alabama. We come to you, 24/7 by appointment."},
- {page:"fees",dir:"fees",title:"Fees | Mobile Notary Pricing in Decatur, AL | "+N,desc:"Clear, upfront mobile notary pricing: local visits $60 including your first notarization, loan signings from $125. Regular hours 9 am to 5 pm weekdays, available 24/7 for an added fee."},
+ {page:"fees",dir:"fees",title:"Fees | Mobile Notary Pricing in Decatur, AL | "+N,desc:"Clear, upfront mobile notary pricing: local visits from $60, loan signings from $125. Regular hours 9 am to 5 pm weekdays, available 24/7 for an added fee."},
  {page:"policies",dir:"policies",title:"Client Policies | "+N,desc:"Booking, payment, deposits, cancellations, ID requirements, privacy and safety policies for every Two Generations Notary appointment."},
  {page:"faq",dir:"faq",title:"FAQ | Mobile Notary Questions in Decatur, AL | "+N,desc:"Answers about mobile notary costs, where we meet you, what documents we notarize, what to have ready, hospital visits and loan signings in Decatur and North Alabama."},
  {page:"title",dir:"title-companies",title:"Loan Signing Coverage for Title Companies in North Alabama | "+N,desc:"Two NNA-certified, insured and background-screened signing agents covering Morgan, Limestone, Madison and Lawrence counties. Request signing coverage."},
