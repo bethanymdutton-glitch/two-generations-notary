@@ -110,7 +110,7 @@ function Home(){
     <div className="max-w-3xl mx-auto px-5 py-14 md:py-20 text-center">
       <h1 className="serif text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.1]">Two Generations.<br/><span style={{color:"var(--gold)"}}>One Trusted Service.</span></h1>
       <div className="mx-auto my-6 h-px w-24" style={{background:"var(--gold)"}}/>
-      <p className="text-lg leading-relaxed" style={{color:"var(--muted)"}}>We are a mother-daughter team of Mobile Notaries and Certified Loan Signing Agents, proudly serving Decatur and all of North Alabama. We come to your home, office, hospital or wherever is most convenient for you. Available 24/7, including last-minute appointments.</p>
+      <p className="text-lg leading-relaxed" style={{color:"var(--muted)"}}>We are a mother-daughter team of Mobile Notaries and Certified Loan Signing Agents, proudly serving Decatur and all of North Alabama. We come to your home, office, hospital or wherever is most convenient for you.</p>
       <div className="mt-8 flex flex-wrap gap-3 justify-center">
         <a href="/contact/" className="btn btn-rose">Book an Appointment</a>
         </div>
@@ -248,7 +248,7 @@ function Chat({open,setOpen}){
     "What should I bring?":"A valid government photo ID and your unsigned documents. We’ll do the rest.",
     "Loan signings?":"We’re certified signing agents for mortgage signings and refinances.",
     "What are your fees?":"Every appointment is different, so please contact us for a quote. Call, text or send us the details and we’ll tell you your total before we come.",
-    "What are your hours?":"Regular hours are 9 am to 5 pm, Monday through Friday. We’re also available 24/7, including last-minute appointments, for an added fee.",
+    "What are your hours?":"Our hours are 9 am to 5 pm, Monday through Friday. Need a different time? Call or text us and we’ll do our best to work with you.",
   };
   const ask=q=>setLog(l=>[...l,{t:q},{b:1,t:qa[q]}]);
   return(
@@ -300,7 +300,7 @@ const COUNTIES=["Morgan County","Limestone County","Madison County","Lawrence Co
 const tcards=[
  ["pin","Coverage",["Morgan County","Limestone County","Madison County","Lawrence County","Based in Decatur, Alabama"]],
  ["shield","Credentials",["Commissioned Alabama notaries","Certified Notary Signing Agents through the National Notary Association","Insured and background-screened","Confidential and secure"]],
- ["clock","Availability",["Available 24/7, including last-minute signings","Weekdays, weeknights and weekends","We reply to coverage requests the same business day"]],
+ ["clock","Availability",["Weekday signings, 9 am to 5 pm","Other times by request","We reply to coverage requests the same business day"]],
  ["pen","Signing types",["Purchase","Refinance","HELOC","Reverse mortgage","Hospital and home signings"]],
  ["file","Document handling",["Printing of signing packages","Scanning and returning completed documents","Documents accepted by email"]],
 ];
@@ -403,7 +403,7 @@ function Fees(){
       <div className="flex flex-col gap-3"><ContactPills c="justify-center"/></div>
     </div>
     <div className="card mt-10 p-5 grid gap-2.5 text-sm leading-relaxed">
-      <p><span className="font-semibold" style={{color:"var(--gold)"}}>Hours:</span> 9 am to 5 pm, Monday through Friday, and available 24/7, including last-minute appointments.</p>
+      <p><span className="font-semibold" style={{color:"var(--gold)"}}>Hours:</span> 9 am to 5 pm, Monday through Friday.</p>
       <p><span className="font-semibold" style={{color:"var(--gold)"}}>Payment:</span> due at the time of service by cash, check, card, Zelle, Venmo or Cash App.</p>
       <p><span className="font-semibold" style={{color:"var(--gold)"}}>Title companies:</span> <a href="/title-companies/" className="underline">request signing coverage here</a>.</p>
     </div>
@@ -411,7 +411,7 @@ function Fees(){
 }
 
 const POLICIES=[
- ["Booking & appointments",["Book by phone, text, email or the form on our website. We confirm every appointment in writing with the date, time, address and quoted total.","Tell us when you book: the type of document, how many signers, how many signatures need notarizing, and whether witnesses are needed.","Regular hours are 9 am to 5 pm, Monday through Friday. We are also available 24/7, including evenings, weekends, holidays and last-minute appointments, for an added fee listed on our Fees page.","Same-day appointments depend on availability and carry a rush fee.","For loan signings, the title company or signing service must send documents at least 2 hours before the appointment so we can print and review them."]],
+ ["Booking & appointments",["Book by phone, text, email or the form on our website. We confirm every appointment in writing with the date, time, address and quoted total.","Tell us when you book: the type of document, how many signers, how many signatures need notarizing, and whether witnesses are needed.","Our hours are 9 am to 5 pm, Monday through Friday.","Same-day appointments depend on availability.","For loan signings, the title company or signing service must send documents at least 2 hours before the appointment so we can print and review them."]],
  ["Fees & payment",["Payment is due at the time of service. We accept cash, check, card, Zelle, Venmo and Cash App.","We quote the full total before the appointment, and the price does not change unless the job changes (more signers, more stamps, longer wait).","Title companies and signing services are invoiced and pay on the terms agreed when they book.","For after-hours, same-day or long-distance appointments, we may ask for the trip fee upfront by payment link. This deposit is applied to your final total and is non-refundable once we are on the way.","Returned checks carry a returned-check fee."]],
  ["Cancellations, rescheduling & waiting time",["You can cancel or reschedule for free any time before we leave for your appointment. Once we are on the way, the trip fee is due.","Rescheduling is free with at least 2 hours’ notice.","If no signer is there when we arrive, or the signing can’t go ahead because of missing ID or documents, the trip fee is due.","The first 15 minutes of waiting are free. After that, extra waiting time may be added to your total.","If we are running late, we will call or text you before your appointment time."]],
  ["What signers must bring",["Every signer must be present in person with a current, government-issued photo ID.","Accepted ID includes a driver’s license, state ID card, passport or military ID. The name on the ID must match the name on the document.","Leave documents unsigned until we are there, since we must watch you sign. Fill in all blanks before the appointment.","If your document needs witnesses, tell us when you book. You can bring your own, or we can provide one for an added fee.","If a signer has no valid ID, call us before booking so we can talk through options."]],
@@ -446,7 +446,6 @@ const FAQ=[
  ["What counts as one notarization?",["One notary stamp for one signer. It’s not per page or per signature. For example, two people signing the same document count as two."]],
  ["Where do you meet me?",["Your home, work, a hospital, a nursing home or a public place such as a library. We serve Decatur, Hartselle, Athens, Madison, Huntsville, Moulton and nearby towns."]],
  ["What should I have ready?",["A current photo ID for each signer and your document, left unsigned. We have to watch you sign."]],
- ["Can you come today or after hours?",["Yes, we’re available 24/7. After-hours, weekend and same-day visits carry an added fee, which we include in your quote."]],
  ["What documents can you notarize?",["Most documents, including powers of attorney, affidavits, vehicle forms, medical forms and loan papers. We can’t give legal advice or choose a form for you."]],
 ];
 function Faq(){
