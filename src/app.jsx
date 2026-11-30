@@ -376,7 +376,7 @@ function Title(){
 }
 
 const FEES=[
- ["Mobile Notary Visit",[["Local visit (within 25 miles of Decatur)","$60"],["Extended area (26 – 40 miles)","$90"],["Beyond 40 miles","+ $2 per mile"],["Each additional notarization (per signer)","$10"],["Witness provided by us (each)","$30"]],"Alabama law caps notary fees at $10 per notarial act (Ala. Code § 36-20-74)."],
+ ["Mobile Notary Visit",[["Local visit (within 25 miles of Decatur)","$60"],["Extended area (26 – 40 miles)","$90"],["Beyond 40 miles","+ $2 per mile"],["Each additional notarization","$10"],["Witness provided by us (each)","$30"]]],
  ["Loan Signings",[["Seller package","$125"],["Refinance or HELOC","$175"],["Purchase (buyer)","$250"],["Reverse mortgage","$300"],["Scanbacks","+ $25"]],"Flat rate. Printing and travel within 25 miles included."],
  ["Add-Ons",[["After hours, weekend or same-day","+ $50"],["Late night (10 pm – 7 am)","+ $100"],["Hospital or care facility visit","+ $50"]],"Waiting time, cancellations and ID rules are on our Policies page."],
 ];
