@@ -27,9 +27,8 @@ const ld={"@context":"https://schema.org","@type":"Notary",name:"Two Generations
  contactPoint:[{"@type":"ContactPoint",name:"Linda Turner",telephone:"+1-256-566-1515",contactType:"customer service"},{"@type":"ContactPoint",name:"Bethany Dutton",telephone:"+1-256-476-3847",contactType:"customer service"}],
  address:{"@type":"PostalAddress",addressLocality:"Decatur",addressRegion:"AL",addressCountry:"US"},
  areaServed:["Decatur, AL","Morgan County, AL","Limestone County, AL","Madison County, AL","Lawrence County, AL","North Alabama"],
- openingHoursSpecification:[{"@type":"OpeningHoursSpecification",dayOfWeek:["Monday","Tuesday","Wednesday","Thursday","Friday"],opens:"09:00",closes:"17:00"}],
  priceRange:"$$",
- description:"Mother-daughter mobile notaries and certified loan signing agents who travel to you. Hours are 9 am to 5 pm, Monday through Friday.",
+ description:"Mother-daughter mobile notaries and certified loan signing agents who travel to you. We work by appointment.",
  founder:[{"@type":"Person",name:"Linda Turner"},{"@type":"Person",name:"Bethany Dutton"}],
  sameAs:["https://www.linkedin.com/company/two-generations-notary"]};
 const N="Two Generations Notary Solutions, LLC";
