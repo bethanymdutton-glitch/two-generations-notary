@@ -304,6 +304,7 @@ const tcards=[
  ["pen","Signing types",["Purchase","Refinance","HELOC","Reverse mortgage","Hospital and home signings"]],
  ["file","Document handling",["Printing of signing packages","Scanning and returning completed documents","Documents accepted by email"]],
 ];
+const VERIFY=[["Linda Turner","https://www.signingagent.com/profile/400295220"],["Bethany Dutton",null]];
 function Title(){
   const [f,setF]=useState({company:"",name:"",phone:"",email:"",type:TITLE_TYPES[0],county:COUNTIES[0],when:"",msg:""});
   const [sent,setSent]=useState(false);
@@ -340,6 +341,18 @@ function Title(){
         <a href="mailto:info@twogenerationsnotary.com" className="text-sm font-medium" style={{color:"var(--gold)"}}>info@twogenerationsnotary.com</a>
       </div>
     </div>
+  </section>
+  <section className="max-w-4xl mx-auto px-4 pb-14">
+    <Head k="Verified and insured" t="Verify Our Credentials"/>
+    <div className="mt-10 grid sm:grid-cols-2 gap-5">
+      {VERIFY.map(([name,link])=>(
+        <div key={name} className="card p-6 flex flex-col gap-4">
+          <h3 className="serif text-2xl font-semibold text-center">{name}</h3>
+          <ul className="grid gap-2.5">{["Alabama notary commission, active through Oct 14, 2030","NNA Certified Notary Signing Agent (2026)","Background screened (2026)","Errors & omissions insurance, $60,000 coverage"].map(l=><li key={l} className="flex items-start gap-2.5 text-sm"><span className="mt-0.5" style={{color:"var(--gold)"}}>✦</span><span>{l}</span></li>)}</ul>
+          {link&&<a href={link} target="_blank" rel="noopener noreferrer" className="btn btn-line self-center">View profile on SigningAgent.com</a>}
+        </div>))}
+    </div>
+    <p className="text-center text-sm mt-6" style={{color:"var(--muted)"}}>Copies of our commissions, certifications, background screening and E&amp;O certificates are available on request.</p>
   </section>
   <section id="coverage-form" className="max-w-3xl mx-auto px-4 pb-16">
     <div className="card p-6 md:p-8">
