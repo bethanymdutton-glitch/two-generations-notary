@@ -19,7 +19,7 @@ const LI=()=>(<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor
 const LINKEDIN={Linda:"https://www.linkedin.com/in/linda-turner-notary",Bethany:"https://www.linkedin.com/in/bethany-dutton-notary",Company:"https://www.linkedin.com/company/two-generations-notary"};
 const Msg=()=>(<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>);
 
-const NAV=[["home","/","Home"],["about","/#about","About"],["services","/#services","Services"],["fees","/fees/","Fees"],["policies","/policies/","Policies"],["faq","/faq/","FAQ"],["title","/title-companies/","Title Companies"],["contact","/contact/","Contact"]];
+const NAV=[["home","/","Home"],["about","/#about","About"],["services","/#services","Services"],["fees","/fees/","Get a Quote"],["policies","/policies/","Policies"],["faq","/faq/","FAQ"],["title","/title-companies/","Title Companies"],["contact","/contact/","Contact"]];
 const Nav=({page,c})=>(
   <nav aria-label="Main" className={"border-t flex flex-wrap justify-center gap-x-5 gap-y-2 sm:gap-x-8 h-cin text-[11px] sm:text-xs "+c} style={{borderColor:"var(--line)"}}>
     {NAV.map(([k,h,l])=>{const on=k===page; return <a key={k} href={h} aria-current={on?"page":undefined} className={"hover:opacity-70 pb-0.5 border-b "+(on?"font-bold":"")} style={on?{color:"var(--gold)",borderColor:"var(--gold)"}:{borderColor:"transparent"}}>{l}</a>;})}
@@ -139,7 +139,7 @@ function Home(){
     <div className="mt-10 grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
       <List t="Notary Services" items={colA}/>
       <List t="Loan & Real Estate" items={colB}/>
-      <div className="md:col-span-2 flex flex-wrap justify-center gap-3"><a href="/fees/" className="btn btn-gold">See our fees</a><a href="/title-companies/" className="btn btn-line">Title company? See our signing coverage</a></div>
+      <div className="md:col-span-2 flex flex-wrap justify-center gap-3"><a href="/fees/" className="btn btn-gold">Get a quote</a><a href="/title-companies/" className="btn btn-line">Title company? See our signing coverage</a></div>
       
     </div>
   </section>
@@ -247,7 +247,7 @@ function Chat({open,setOpen}){
     "Do you travel to me?":"Yes! We come to your home, office, hospital or anywhere convenient.",
     "What should I bring?":"A valid government photo ID and your unsigned documents. We’ll do the rest.",
     "Loan signings?":"We’re certified signing agents for mortgage signings and refinances.",
-    "What are your fees?":"A local mobile visit is $60 within 25 miles of Decatur. Each additional notarization is $10. Loan signings start at $125. Our Fees page has the full list.",
+    "What are your fees?":"Every appointment is different, so we give you a free quote upfront. Call, text or send us the details and we’ll tell you your total before we come.",
     "What are your hours?":"Regular hours are 9 am to 5 pm, Monday through Friday. We’re also available 24/7, including last-minute appointments, for an added fee.",
   };
   const ask=q=>setLog(l=>[...l,{t:q},{b:1,t:qa[q]}]);
@@ -263,7 +263,7 @@ function Chat({open,setOpen}){
       </div>
       <div className="p-3 pt-0 flex flex-wrap gap-2">
         {Object.keys(qa).map(q=><button key={q} onClick={()=>ask(q)} className="text-xs px-3 py-1.5 rounded-full border" style={{borderColor:"var(--gold)"}}>{q}</button>)}
-        <a href="/fees/" className="text-xs px-3 py-1.5 rounded-full border" style={{borderColor:"var(--gold)"}}>See all fees</a>
+        <a href="/fees/" className="text-xs px-3 py-1.5 rounded-full border" style={{borderColor:"var(--gold)"}}>Get a quote</a>
         <a href="sms:+12565661515" className="text-xs px-3 py-1.5 rounded-full btn-esp">Text Linda</a>
         <a href="sms:+12564763847" className="text-xs px-3 py-1.5 rounded-full btn-esp">Text Bethany</a>
       </div>
@@ -284,7 +284,7 @@ function Footer(){
   return(
   <footer className="border-t dk leather" style={{borderColor:"var(--line)"}}>
     <nav aria-label="Footer" className="max-w-6xl mx-auto px-4 pt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 h-cin text-[11px] sm:text-xs">
-      {[["/","Home"],["/fees/","Fees"],["/policies/","Policies"],["/faq/","FAQ"],["/title-companies/","Title Companies"],["/contact/","Contact"]].map(([h,l])=><a key={h} href={h} className="hover:opacity-70">{l}</a>)}
+      {[["/","Home"],["/fees/","Get a Quote"],["/policies/","Policies"],["/faq/","FAQ"],["/title-companies/","Title Companies"],["/contact/","Contact"]].map(([h,l])=><a key={h} href={h} className="hover:opacity-70">{l}</a>)}
       <a href="mailto:info@twogenerationsnotary.com" className="hover:opacity-70 normal-case tracking-normal" style={{color:"var(--gold)"}}>info@twogenerationsnotary.com</a>
     </nav>
     <div className="max-w-6xl mx-auto px-4 py-8 pb-28 md:pb-10 flex flex-col md:flex-row justify-between gap-6 items-center text-center md:text-left">
@@ -388,48 +388,36 @@ function Title(){
   </>);
 }
 
-const FEES=[
- ["Mobile Notary Visit",[["Local visit (within 25 miles of Decatur)","$60"],["Extended area (26 – 40 miles)","$90"],["Beyond 40 miles","+ $2 per mile"],["Each additional notarization","$10"],["Witness provided by us (each)","$30"]]],
- ["Loan Signings",[["Seller package","$125"],["Refinance or HELOC","$175"],["Purchase (buyer)","$250"],["Reverse mortgage","$300"],["Scanbacks","+ $25"]],"Flat rate. Printing and travel within 25 miles included."],
- ["Add-Ons",[["After hours, weekend or same-day","+ $50"],["Late night (10 pm – 7 am)","+ $100"],["Hospital or care facility visit","+ $50"]],"Waiting time, cancellations and ID rules are on our Policies page."],
-];
 function Fees(){
   return(
-  <section className="max-w-4xl mx-auto px-4 py-12 md:py-16">
-    <Head h1 k="Clear, upfront pricing" t="Fee Schedule"/>
-    <p className="text-center mt-6 max-w-2xl mx-auto leading-relaxed" style={{color:"var(--muted)"}}>We quote your full total before every appointment.</p>
-    <div className="card mt-6 p-5 max-w-2xl mx-auto grid gap-2.5 text-sm leading-relaxed">
-      <p><span className="font-semibold" style={{color:"var(--gold)"}}>Regular hours:</span> 9 am to 5 pm, Monday through Friday.</p>
-      <p><span className="font-semibold" style={{color:"var(--gold)"}}>After hours:</span> available 24/7, including last-minute appointments, for the added fees below.</p>
+  <section className="max-w-3xl mx-auto px-4 py-12 md:py-16">
+    <Head h1 k="Simple and upfront" t="Get a Free Quote"/>
+    <p className="text-center mt-6 max-w-2xl mx-auto text-lg leading-relaxed">Every appointment is different, so we quote each one personally. Tell us what you need and we’ll give you your total upfront, before we ever head your way. No surprises.</p>
+    <div className="card mt-10 p-6 md:p-8">
+      <h2 className="h-cin text-sm font-semibold text-center">To get your quote, tell us</h2>
+      <ul className="mt-5 grid sm:grid-cols-2 gap-3">{["The type of document","How many people are signing","Where you’d like to meet","Your preferred date and time","Whether you need witnesses","Whether anything needs printing"].map(l=><li key={l} className="flex items-start gap-2.5 text-sm"><span className="mt-0.5" style={{color:"var(--gold)"}}>✦</span><span>{l}</span></li>)}</ul>
+    </div>
+    <div className="mt-8 text-center flex flex-col items-center gap-4">
+      <a href="/contact/" className="btn btn-gold">Request a Quote</a>
+      <p className="text-sm" style={{color:"var(--muted)"}}>Or call or text either of us for a quick quote.</p>
+      <div className="flex flex-col gap-3"><ContactPills c="justify-center"/></div>
+    </div>
+    <div className="card mt-10 p-5 grid gap-2.5 text-sm leading-relaxed">
+      <p><span className="font-semibold" style={{color:"var(--gold)"}}>Hours:</span> 9 am to 5 pm, Monday through Friday, and available 24/7, including last-minute appointments.</p>
       <p><span className="font-semibold" style={{color:"var(--gold)"}}>Payment:</span> due at the time of service by cash, check, card, Zelle, Venmo or Cash App.</p>
-      <p><span className="font-semibold" style={{color:"var(--gold)"}}>Deposit:</span> for after-hours, same-day or long-distance appointments, we may ask for the trip fee upfront.</p>
-    </div>
-    <div className="mt-10 grid md:grid-cols-2 gap-5">
-      {FEES.map(([t,rows,note])=>(
-        <div key={t} className="card overflow-hidden">
-          <h3 className="h-cin text-xs font-bold px-5 py-3 rosegold" style={{color:"#2b1d17"}}>{t}</h3>
-          <ul className="px-5 py-2">{rows.map(([l,p])=>(
-            <li key={l} className="flex justify-between gap-4 py-2.5 text-sm border-b last:border-0" style={{borderColor:"var(--line)"}}><span>{l}</span><span className="font-semibold text-right whitespace-nowrap" style={{color:"var(--gold)"}}>{p}</span></li>))}
-          </ul>
-          {note&&<p className="px-5 pb-4 text-xs italic" style={{color:"var(--muted)"}}>{note}</p>}
-        </div>))}
-    </div>
-    <div className="mt-10 flex flex-wrap justify-center gap-3">
-      <a href="/contact/" className="btn btn-gold">Request Appointment</a>
-      <a href="/policies/" className="btn btn-line">Read our policies</a>
-      <a href="/assets/fee-schedule.pdf" className="btn btn-line">Printable fee schedule (PDF)</a>
+      <p><span className="font-semibold" style={{color:"var(--gold)"}}>Title companies:</span> <a href="/title-companies/" className="underline">request signing coverage here</a>.</p>
     </div>
   </section>);
 }
 
 const POLICIES=[
  ["Booking & appointments",["Book by phone, text, email or the form on our website. We confirm every appointment in writing with the date, time, address and quoted total.","Tell us when you book: the type of document, how many signers, how many signatures need notarizing, and whether witnesses are needed.","Regular hours are 9 am to 5 pm, Monday through Friday. We are also available 24/7, including evenings, weekends, holidays and last-minute appointments, for an added fee listed on our Fees page.","Same-day appointments depend on availability and carry a rush fee.","For loan signings, the title company or signing service must send documents at least 2 hours before the appointment so we can print and review them."]],
- ["Fees & payment",["Payment is due at the time of service. We accept cash, check, card, Zelle, Venmo and Cash App.","Notary fees are $10 per notarial act, the most Alabama law allows. Trip and service fees are separate from the notary fee.","We quote the full total before the appointment, and the price does not change unless the job changes (more signers, more stamps, longer wait).","Title companies and signing services are invoiced and pay on the terms agreed when they book.","For after-hours, same-day or long-distance appointments, we may ask for the trip fee upfront by payment link. This deposit is applied to your final total and is non-refundable once we are on the way.","Returned checks carry a $25 fee."]],
- ["Cancellations, rescheduling & waiting time",["You can cancel or reschedule for free any time before we leave for your appointment. Once we are on the way, the trip fee is due.","Rescheduling is free with at least 2 hours’ notice.","If no signer is there when we arrive, or the signing can’t go ahead because of missing ID or documents, the trip fee is due.","The first 15 minutes of waiting are free. After that, waiting time is $10 per 15 minutes.","If we are running late, we will call or text you before your appointment time."]],
- ["What signers must bring",["Every signer must be present in person with a current, government-issued photo ID.","Accepted ID includes a driver’s license, state ID card, passport or military ID. The name on the ID must match the name on the document.","Leave documents unsigned until we are there, since we must watch you sign. Fill in all blanks before the appointment.","If your document needs witnesses, tell us when you book. You can bring your own, or we can provide one for $30 each.","If a signer has no valid ID, call us before booking so we can talk through options."]],
+ ["Fees & payment",["Payment is due at the time of service. We accept cash, check, card, Zelle, Venmo and Cash App.","Notary fees are $10 per notarial act, the most Alabama law allows. Trip and service fees are separate from the notary fee.","We quote the full total before the appointment, and the price does not change unless the job changes (more signers, more stamps, longer wait).","Title companies and signing services are invoiced and pay on the terms agreed when they book.","For after-hours, same-day or long-distance appointments, we may ask for the trip fee upfront by payment link. This deposit is applied to your final total and is non-refundable once we are on the way.","Returned checks carry a returned-check fee."]],
+ ["Cancellations, rescheduling & waiting time",["You can cancel or reschedule for free any time before we leave for your appointment. Once we are on the way, the trip fee is due.","Rescheduling is free with at least 2 hours’ notice.","If no signer is there when we arrive, or the signing can’t go ahead because of missing ID or documents, the trip fee is due.","The first 15 minutes of waiting are free. After that, extra waiting time may be added to your total.","If we are running late, we will call or text you before your appointment time."]],
+ ["What signers must bring",["Every signer must be present in person with a current, government-issued photo ID.","Accepted ID includes a driver’s license, state ID card, passport or military ID. The name on the ID must match the name on the document.","Leave documents unsigned until we are there, since we must watch you sign. Fill in all blanks before the appointment.","If your document needs witnesses, tell us when you book. You can bring your own, or we can provide one for an added fee.","If a signer has no valid ID, call us before booking so we can talk through options."]],
  ["When we may decline a notarization",["We will not notarize if anything about the signing raises a legal or ethical concern. When that happens, fees already earned (such as the trip fee) are still due.","The signer can’t be identified, or the ID is expired, damaged or doesn’t match.","The signer seems confused, unaware of what they are signing, or pressured by someone else.","The document is incomplete, has blank spaces, or appears altered.","The signer is not physically present.","We are asked to backdate, change a date, or notarize a signature we did not see."]],
  ["What we can’t do",["We are notaries, not attorneys, so we cannot give legal advice or tell you what to sign.","We can’t explain what a document means legally, choose which form you need, or fill out legal documents for you.","We can’t choose the type of notarial certificate for you. If your document has none, you must tell us which one you need.","We don’t notarize our own signatures, each other’s, or a family member’s, or any document we have a personal or financial interest in.","During loan signings we can point out where to sign and date, but loan terms and rates are questions for your lender."]],
- ["Hospital & care facility visits",["We gladly come to hospitals, nursing homes, assisted living and private homes for signers who can’t travel. These visits carry a $50 added fee.","Before we come, please check the facility’s visiting rules and let staff know we are coming.","The signer must be awake, able to communicate, and understand what they are signing. If they can’t, we will reschedule rather than notarize.","The signer must still have valid ID. If it has expired, call us first.","We serve as notaries only during these visits and do not give medical opinions."]],
+ ["Hospital & care facility visits",["We gladly come to hospitals, nursing homes, assisted living and private homes for signers who can’t travel. These visits carry an added fee, which we include in your quote.","Before we come, please check the facility’s visiting rules and let staff know we are coming.","The signer must be awake, able to communicate, and understand what they are signing. If they can’t, we will reschedule rather than notarize.","The signer must still have valid ID. If it has expired, call us first.","We serve as notaries only during these visits and do not give medical opinions."]],
  ["Privacy & document handling",["What you share with us stays confidential. We never sell or share your personal information.","We don’t keep copies of your documents after the appointment, except as a title company or signing service requires.","Loan documents we print are delivered as instructed, or shredded if left over.","Emails and files you send us are deleted once they are no longer needed for the job."]],
  ["Safety & conduct",["We want every appointment to be safe and respectful for everyone.","We may end an appointment if we feel unsafe or if anyone is abusive. Fees earned up to that point are still due.","Please secure pets before we arrive.","If you prefer, we can meet at a public place, such as a library or coffee shop."]],
 ];
@@ -447,19 +435,18 @@ function Policies(){
         </details>))}
     </div>
     <div className="mt-10 flex flex-wrap justify-center gap-3">
-      <a href="/fees/" className="btn btn-line">See our fees</a>
+      <a href="/fees/" className="btn btn-line">Get a quote</a>
       <a href="/contact/" className="btn btn-gold">Request Appointment</a>
     </div>
   </section>);
 }
 
 const FAQ=[
- ["How much does a mobile notary cost?",["A local visit within 25 miles of Decatur is $60. Each additional notarization is $10. Loan signings start at $125. See our Fees page for every price."]],
- ["Why does it cost more than $10?",["Alabama law caps the notary fee at $10 per notarization. The rest is our trip fee for coming to you."]],
- ["What counts as one notarization?",["One notary stamp for one signer. It’s not per page or per signature. For example, two people signing the same document is $20."]],
+ ["How much does a mobile notary cost?",["It depends on your document, how many people are signing, where we meet and when. Call, text or request a quote and we’ll give you your total upfront, before we come."]],
+ ["What counts as one notarization?",["One notary stamp for one signer. It’s not per page or per signature. For example, two people signing the same document count as two."]],
  ["Where do you meet me?",["Your home, work, a hospital, a nursing home or a public place such as a library. We serve Decatur, Hartselle, Athens, Madison, Huntsville, Moulton and nearby towns."]],
  ["What should I have ready?",["A current photo ID for each signer and your document, left unsigned. We have to watch you sign."]],
- ["Can you come today or after hours?",["Yes, we’re available 24/7. After-hours, weekend and same-day visits add $50."]],
+ ["Can you come today or after hours?",["Yes, we’re available 24/7. After-hours, weekend and same-day visits carry an added fee, which we include in your quote."]],
  ["What documents can you notarize?",["Most documents, including powers of attorney, affidavits, vehicle forms, medical forms and loan papers. We can’t give legal advice or choose a form for you."]],
 ];
 function Faq(){
@@ -477,7 +464,7 @@ function Faq(){
     </div>
     <div className="mt-10 flex flex-wrap justify-center gap-3">
       <a href="/contact/" className="btn btn-gold">Request Appointment</a>
-      <a href="/fees/" className="btn btn-line">See our fees</a>
+      <a href="/fees/" className="btn btn-line">Get a quote</a>
       <a href="/policies/" className="btn btn-line">Read our policies</a>
     </div>
   </section>);
