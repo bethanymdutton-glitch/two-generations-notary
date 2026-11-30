@@ -247,7 +247,7 @@ function Chat({open,setOpen}){
     "Do you travel to me?":"Yes! We come to your home, office, hospital or anywhere convenient.",
     "What should I bring?":"A valid government photo ID and your unsigned documents. We’ll do the rest.",
     "Loan signings?":"We’re certified signing agents for mortgage signings and refinances.",
-    "What are your fees?":"A local mobile visit is $60 within 25 miles of Decatur, including your first notarization. Each additional notarization is $10. Loan signings start at $150. Our Fees page has the full list.",
+    "What are your fees?":"A local mobile visit is $60 within 25 miles of Decatur, including your first notarization. Each additional notarization is $10. Loan signings start at $125. Our Fees page has the full list.",
     "What are your hours?":"Regular hours are 9 am to 5 pm, Monday through Friday. We’re also available 24/7, including last-minute appointments, for an added fee.",
   };
   const ask=q=>setLog(l=>[...l,{t:q},{b:1,t:qa[q]}]);
@@ -377,7 +377,7 @@ function Title(){
 
 const FEES=[
  ["Mobile Notary Visit",[["Local visit (within 25 miles of Decatur)","$60"],["Extended area (26 – 40 miles)","$90"],["Beyond 40 miles","+ $2 per mile"],["Each additional notarization","$10"],["Witness provided by us (each)","$30"]],"Visit price is our trip fee ($50 local, $80 extended) plus your first $10 notarization. Alabama law caps notary fees at $10 per notarial act (Ala. Code § 36-20-74)."],
- ["Loan Signings",[["Seller package","$150"],["Refinance or HELOC","$200"],["Purchase (buyer)","$250"],["Reverse mortgage","$300"],["Scanbacks","+ $25"]],"Flat rate. Printing and travel within 25 miles included."],
+ ["Loan Signings",[["Seller package","$125"],["Refinance or HELOC","$175"],["Purchase (buyer)","$250"],["Reverse mortgage","$300"],["Scanbacks","+ $25"]],"Flat rate. Printing and travel within 25 miles included."],
  ["Add-Ons",[["After hours, weekend or same-day","+ $50"],["Late night (10 pm – 7 am)","+ $100"],["Hospital or care facility visit","+ $50"]],"Waiting time, cancellations and ID rules are on our Policies page."],
 ];
 function Fees(){
