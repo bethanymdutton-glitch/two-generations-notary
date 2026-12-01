@@ -295,7 +295,7 @@ function Footer(){
   </footer>);
 }
 
-const TITLE_TYPES=["Purchase signing","Refinance signing","HELOC signing","Reverse mortgage signing","Hospital or home signing","Other"];
+const TITLE_TYPES=["Purchase signing","Seller signing","Refinance signing","HELOC signing","Reverse mortgage signing","Hospital or home signing","Other"];
 const COUNTIES=["Morgan County","Limestone County","Madison County","Lawrence County"];
 const tcards=[
  ["pin","Coverage",["Morgan County","Limestone County","Madison County","Lawrence County","Based in Decatur, Alabama"]],
