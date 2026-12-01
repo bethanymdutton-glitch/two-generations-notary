@@ -88,7 +88,7 @@ const Head=({k,t,h1})=>{const T=h1?"h1":"h2"; return(
     <div className="flex items-center justify-center gap-2 mt-3 text-xs" style={{color:"var(--gold)"}}><span className="h-px w-16" style={{background:"var(--gold)"}}/>✦<span className="h-px w-16" style={{background:"var(--gold)"}}/></div>
   </div>);};
 const Photo=({label})=>(
-  <div className="rounded-2xl flex flex-col items-center justify-center text-center p-6 min-h-[280px] h-full border dk leather" style={{borderColor:"#e3c58b"}}>
+  <div className="rounded-2xl flex flex-col items-center justify-center text-center p-6 min-h-[280px] h-full border dk leather" style={{borderColor:"#f0c879"}}>
     <Logo s={120}/><p className="text-xs mt-4" style={{color:"var(--muted)"}}>{label}</p>
   </div>);
 const band=["Confidential & Secure","Certified Signing Agents","Insured & Background-Screened","Commissioned Alabama Notaries"];

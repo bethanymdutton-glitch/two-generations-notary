@@ -41,7 +41,7 @@ const pages=[
  {page:"contact",dir:"contact",title:"Book an Appointment | "+N,desc:"Request a mobile notary appointment or ask a question. Call or text Linda at (256) 566-1515 or Bethany at (256) 476-3847."},
 ];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-const fav=`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233a2b28'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23e3c58b'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E`;
+const fav=`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232c1d19'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23f0c879'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E`;
 for(const p of pages){
   const url=SITE+"/"+(p.dir?p.dir+"/":"");
   const html=`<!DOCTYPE html>
