@@ -301,10 +301,12 @@ const tcards=[
  ["pin","Coverage",["Morgan County","Limestone County","Madison County","Lawrence County","Based in Decatur, Alabama"]],
  ["shield","Credentials",["Commissioned Alabama notaries","Certified Notary Signing Agents through the National Notary Association","Insured and background-screened","Confidential and secure"]],
  ["clock","Availability",["Signings by appointment","Scheduled around your closing","We reply to coverage requests the same business day"]],
- ["pen","Signing types",["Purchase","Refinance","HELOC","Reverse mortgage","Hospital and home signings"]],
+ ["pen","Signing types",["Purchase and seller packages","Refinance and HELOC","Reverse mortgage","Hospital, care facility and home signings","General notary work: POAs, affidavits, deeds"]],
  ["file","Document handling",["Printing of signing packages","Scanning and returning completed documents","Documents accepted by email"]],
+ ["doc","How we work",["Docs received at least 2 hours before the signing","Borrowers contacted to confirm time, place, ID and funds","Every package printed and reviewed in advance","Each page checked for signatures, dates and initials before we leave","Status updates at confirmation, arrival and completion","Packages dropped and tracking sent as instructed","Strict confidentiality; leftover documents shredded"]],
+ ["clock","Quotes",["Loan signings are a flat rate based on the type of signing","Every signing is different, so contact us for a quote","Invoiced on the terms agreed at booking"]],
 ];
-const VERIFY=[["Linda Turner","https://www.signingagent.com/profile/400295220"],["Bethany Dutton","https://www.signingagent.com/profile/400298131"]];
+const VERIFY=[["Linda Turner","https://www.signingagent.com/profile/400295220","https://www.linkedin.com/in/linda-turner-notary"],["Bethany Dutton","https://www.signingagent.com/profile/400298131","https://www.linkedin.com/in/bethany-dutton-notary"]];
 function Title(){
   const [f,setF]=useState({company:"",name:"",phone:"",email:"",type:TITLE_TYPES[0],county:COUNTIES[0],when:"",msg:""});
   const [sent,setSent]=useState(false);
@@ -334,7 +336,7 @@ function Title(){
           <div className="flex items-center gap-3"><span style={{color:"var(--gold)"}}><Ic n={i} s={26}/></span><h3 className="h-cin text-sm font-semibold">{t}</h3></div>
           <ul className="mt-4 grid gap-2.5">{items.map(l=><li key={l} className="flex items-start gap-2.5 text-sm"><span className="mt-1.5"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" fill="#8f6a2c"/></svg></span>{l}</li>)}</ul>
         </div>))}
-      <div className="card p-6 sm:col-span-2 lg:col-span-1 text-center flex flex-col items-center justify-center gap-3">
+      <div className="card p-6 sm:col-span-2 lg:col-span-2 text-center flex flex-col items-center justify-center gap-3">
         <h3 className="h-cin text-sm font-semibold">Talk to us directly</h3>
         <p className="text-sm" style={{color:"var(--muted)"}}>Call or text either of us.</p>
         <div className="flex flex-col gap-3"><ContactPills c="justify-center"/></div>
@@ -345,11 +347,11 @@ function Title(){
   <section className="max-w-4xl mx-auto px-4 pb-14">
     <Head k="Verified and insured" t="Verify Our Credentials"/>
     <div className="mt-10 grid sm:grid-cols-2 gap-5">
-      {VERIFY.map(([name,link])=>(
+      {VERIFY.map(([name,link,li])=>(
         <div key={name} className="card p-6 flex flex-col gap-4">
           <h3 className="serif text-2xl font-semibold text-center">{name}</h3>
-          <ul className="grid gap-2.5">{["Alabama notary commission, active through Oct 14, 2030","NNA Certified Notary Signing Agent (2026)","Background screened (2026)","Errors & omissions insurance, $60,000 coverage"].map(l=><li key={l} className="flex items-start gap-2.5 text-sm"><span className="mt-0.5" style={{color:"var(--gold)"}}>✦</span><span>{l}</span></li>)}</ul>
-          {link&&<a href={link} target="_blank" rel="noopener noreferrer" className="btn btn-line self-center">View profile on SigningAgent.com</a>}
+          <ul className="grid gap-2.5">{["Alabama notary commission, active through Oct 14, 2030","NNA Certified Notary Signing Agent (2026)","Background screened (2026)","Errors & omissions insurance, active"].map(l=><li key={l} className="flex items-start gap-2.5 text-sm"><span className="mt-0.5" style={{color:"var(--gold)"}}>✦</span><span>{l}</span></li>)}</ul>
+          <div className="flex flex-wrap justify-center gap-2">{link&&<a href={link} target="_blank" rel="noopener noreferrer" className="btn btn-line">SigningAgent.com profile</a>}{li&&<a href={li} target="_blank" rel="noopener noreferrer" className="btn btn-line">LinkedIn</a>}</div>
         </div>))}
     </div>
     <p className="text-center text-sm mt-6" style={{color:"var(--muted)"}}>Copies of our commissions, certifications, background screening and E&amp;O certificates are available on request.</p>
