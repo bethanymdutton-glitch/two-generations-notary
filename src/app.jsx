@@ -100,6 +100,35 @@ const List=({t,items})=>(
     <ul className="mt-4 grid gap-3">{items.map(([i,l])=><li key={l} className="flex items-center gap-3 text-sm"><span style={{color:"var(--gold)"}}><Ic n={i}/></span>{l}</li>)}</ul>
   </div>);
 
+const TEAM=[["Linda Turner","Linda","/assets/linda.webp","(256) 566-1515","+12565661515"],["Bethany Dutton","Bethany","/assets/bethany.webp","(256) 476-3847","+12564763847"]];
+const Team=()=>(
+  <section id="team" className="dk leather">
+    <div className="max-w-5xl mx-auto px-5 py-16">
+      <div className="text-center">
+        <p className="h-cin text-[11px]" style={{color:"var(--gold)"}}>Meet the team</p>
+        <h2 className="serif text-3xl md:text-4xl font-semibold mt-2">Mother &amp; Daughter</h2>
+        <div className="flex items-center justify-center gap-2 mt-3 text-xs" style={{color:"var(--gold)"}}><span className="h-px w-16" style={{background:"var(--gold)"}}/>✦<span className="h-px w-16" style={{background:"var(--gold)"}}/></div>
+      </div>
+      <div className="mt-10 grid sm:grid-cols-2 gap-8 sm:gap-10 max-w-3xl mx-auto">
+        {TEAM.map(([n,f,img,d,t])=>(
+          <figure key={n} className="text-center">
+            <div className="rounded-2xl p-1.5" style={{background:"linear-gradient(135deg,#f0c879,#d69c97 50%,#f0c879)"}}>
+              <img src={img} width="800" height="1000" loading="lazy" decoding="async" alt={n+", mobile notary and certified loan signing agent"} className="block w-full rounded-xl object-cover" style={{aspectRatio:"4/5",objectPosition:"50% 20%"}}/>
+            </div>
+            <figcaption className="mt-5">
+              <p className="h-cin text-lg font-semibold">{n}</p>
+              <p className="text-sm mt-1" style={{color:"var(--muted)"}}>Commissioned Alabama Notary<br/>NNA Certified Loan Signing Agent</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <a href={"tel:"+t} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full btn-rose"><Phone/> {d}</a>
+                <a href={"sms:"+t} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full btn-gold"><Msg/> Text {f}</a>
+                <a href={LINKEDIN[f]} target="_blank" rel="noopener" aria-label={n+" on LinkedIn"} className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-full border hover:opacity-80" style={{borderColor:"var(--gold)",color:"var(--gold)"}}><LI/> LinkedIn</a>
+              </div>
+            </figcaption>
+          </figure>))}
+      </div>
+    </div>
+  </section>);
+
 function Home(){
   return(<>
   <section className="rosegold py-4 text-center">
@@ -134,7 +163,9 @@ function Home(){
     </div>
   </section>
 
-  <section id="services" className="max-w-6xl mx-auto px-4 pb-16">
+  <Team/>
+
+  <section id="services" className="max-w-6xl mx-auto px-4 py-16">
     <Head k="Our services" t="Notary Solutions"/>
     <div className="mt-10 grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
       <List t="Notary Services" items={colA}/>
