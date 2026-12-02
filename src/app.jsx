@@ -123,6 +123,7 @@ const Team=()=>(
                 <a href={"sms:"+t} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full btn-gold"><Msg/> Text {f}</a>
                 <a href={LINKEDIN[f]} target="_blank" rel="noopener" aria-label={n+" on LinkedIn"} className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-full border hover:opacity-80" style={{borderColor:"var(--gold)",color:"var(--gold)"}}><LI/> LinkedIn</a>
               </div>
+              <a href={VERIFY.find(v=>v[0]===n)[1]} target="_blank" rel="noopener" aria-label={"Verify "+n+" on SigningAgent.com"} className="mt-4 inline-flex items-center gap-1.5 text-sm underline underline-offset-4 hover:opacity-70" style={{color:"var(--gold)"}}><Ic n="shield" s={16}/>Verify on SigningAgent.com</a>
             </figcaption>
           </figure>))}
       </div>
