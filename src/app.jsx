@@ -100,7 +100,7 @@ const List=({t,items})=>(
     <ul className="mt-4 grid gap-3">{items.map(([i,l])=><li key={l} className="flex items-center gap-3 text-sm"><span style={{color:"var(--gold)"}}><Ic n={i}/></span>{l}</li>)}</ul>
   </div>);
 
-const TEAM=[["Linda Turner","Linda","/assets/linda.webp","(256) 566-1515","+12565661515"],["Bethany Dutton","Bethany","/assets/bethany.webp","(256) 476-3847","+12564763847"]];
+const TEAM=[["Linda Turner","Linda","/assets/linda.webp?v=2","(256) 566-1515","+12565661515"],["Bethany Dutton","Bethany","/assets/bethany.webp","(256) 476-3847","+12564763847"]];
 const Team=()=>(
   <section id="team" className="dk leather">
     <div className="max-w-5xl mx-auto px-5 py-16">
